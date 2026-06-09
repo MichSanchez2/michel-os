@@ -1,7 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronRight, Layers, Users, ArrowUpRight } from "lucide-react"
+import { ChevronRight, Layers, Users, ArrowUpRight, ExternalLink } from "lucide-react"
+
+const CANVA_URL = "https://www.canva.com/design/new?blank=1"
 import { mockProjects } from "@/lib/mock-data"
 import {
   areaLabels, areaColors, projectStatusLabels, projectStatusColors, cn
@@ -155,24 +157,40 @@ function ProjectCard({ project: p, compact }: { project: Project; compact?: bool
       )}
 
       {!compact && (
-        <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#F0EDE8]">
-          <div className="flex items-center gap-3 text-[11px] text-gray-400">
-            {p.taskIds && p.taskIds.length > 0 && (
-              <span className="flex items-center gap-1">
-                <Layers size={11} /> {p.taskIds.length} tareas
-              </span>
-            )}
-            {p.people && p.people.length > 0 && (
-              <span className="flex items-center gap-1">
-                <Users size={11} /> {p.people.length}
+        <div className="mt-3 pt-3 border-t border-[#F0EDE8] space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3 text-[11px] text-gray-400">
+              {p.taskIds && p.taskIds.length > 0 && (
+                <span className="flex items-center gap-1">
+                  <Layers size={11} /> {p.taskIds.length} tareas
+                </span>
+              )}
+              {p.people && p.people.length > 0 && (
+                <span className="flex items-center gap-1">
+                  <Users size={11} /> {p.people.length}
+                </span>
+              )}
+            </div>
+            {p.dueDate && (
+              <span className="text-[11px] text-gray-400">
+                {new Date(p.dueDate).toLocaleDateString("es-CO", { day: "numeric", month: "short" })}
               </span>
             )}
           </div>
-          {p.dueDate && (
-            <span className="text-[11px] text-gray-400">
-              {new Date(p.dueDate).toLocaleDateString("es-CO", { day: "numeric", month: "short" })}
-            </span>
-          )}
+          {/* Canva button */}
+          <a
+            href={CANVA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={e => e.stopPropagation()}
+            className="flex items-center gap-1.5 text-[10px] font-semibold text-[#7B2D8B] hover:text-white hover:bg-[#7B2D8B] bg-[#7B2D8B]/8 px-3 py-1.5 rounded-lg transition-all w-fit"
+          >
+            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-9v-9h9v9z"/>
+            </svg>
+            Editar en Canva
+            <ExternalLink size={9} />
+          </a>
         </div>
       )}
     </div>

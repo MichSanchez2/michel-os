@@ -406,7 +406,7 @@ export const mockCollaborations: Collaboration[] = [
     contactChannel: "Email",
     email: "mgomez@argos.com.co",
     type: "Contenido patrocinado",
-    status: "waiting",
+    status: "proposal-sent",
     proposedValue: 3500000,
     followUpDate: today,
     deliverables: ["2 reels", "4 stories", "1 carrusel"],

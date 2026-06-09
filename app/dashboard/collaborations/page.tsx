@@ -4,7 +4,9 @@ import { useState } from "react"
 import { mockCollaborations } from "@/lib/mock-data"
 import { collabStatusLabels, cn } from "@/lib/utils"
 import { Collaboration, CollabStatus } from "@/types"
-import { Mail, Phone, MessageCircle, ChevronRight, DollarSign } from "lucide-react"
+import { Mail, ChevronRight, DollarSign, ExternalLink } from "lucide-react"
+
+const CANVA_TEMPLATE_URL = "https://www.canva.com/design/new?category=TAB7Z4R2d3Y&blank=1"
 
 const statusColors: Record<CollabStatus, string> = {
   lead: "bg-gray-100 text-gray-600",
@@ -148,7 +150,7 @@ function CollabCard({ collab: c }: { collab: Collaboration }) {
               </div>
             </div>
           )}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             {c.email && (
               <a href={`mailto:${c.email}`} className="flex items-center gap-1 text-[10px] text-gray-400 hover:text-[#1B3A4B] transition-colors">
                 <Mail size={11} /> {c.email}
@@ -157,6 +159,19 @@ function CollabCard({ collab: c }: { collab: Collaboration }) {
             {c.contact && (
               <span className="text-[10px] text-gray-400">{c.contact}</span>
             )}
+            {/* Canva button */}
+            <a
+              href={c.proposalLink ?? CANVA_TEMPLATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto flex items-center gap-1.5 text-[10px] font-semibold px-3 py-1.5 rounded-lg bg-[#7B2D8B]/10 text-[#7B2D8B] hover:bg-[#7B2D8B] hover:text-white transition-all"
+            >
+              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.5 14.5h-9v-9h9v9z"/>
+              </svg>
+              Editar cotización en Canva
+              <ExternalLink size={9} />
+            </a>
           </div>
         </div>
       )}
